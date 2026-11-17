@@ -41,10 +41,10 @@ window.PORTFOLIO = {
   projects: [
     {
       title: "URGE Project 2",
-      summary: "Deal Review is a tool that helps a loan reviewer decide what to look at first. Drop in an applicant's Excel workbook and it runs data checks, compares the numbers to your own benchmarks, stress-tests scenarios and flags development, completed-project and sponsor risks. Each flag explains the evidence and suggests a question to ask. Files are read in the browser and never uploaded, and an optional AI second opinion only connects the findings. All sample data is made up.",
+      summary: "Deal Review is a tool that helps a loan reviewer decide what to look at first. Drop in an applicant's Excel workbook and it runs data checks, compares the numbers to your own benchmarks, stress-tests scenarios and flags development, completed-project and sponsor risks. Each flag explains the evidence and suggests a question to ask. Finally, AI is used as a synthesizer to bring core issues and paint the bigger picture. ",
       link: "https://urge-project-2-1.onrender.com/",
       repo: "Ross-Business-Tech/Urge-Project-2",
-      image: "https://urge-project-2-1.onrender.com/project-preview.png",
+      image: "",
       tags: ["Render", "React", "Vite", "Node.js", "GitHub", "AI Implementation"],
     },
   ],
