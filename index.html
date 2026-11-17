@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Projects, drawn as a git history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply a saved theme before the page paints.
+    try {
+      var t = localStorage.getItem("pf-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <span class="prompt"><span class="sigil">$</span> git log --graph --all<span class="cursor" aria-hidden="true"></span></span>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+        <span aria-hidden="true">◐</span> theme
+      </button>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <main id="graph" class="graph" aria-live="polite">
+      <section class="row head">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="body"><p class="loading">fetching origin…</p></div>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="notice">This page builds itself from GitHub with JavaScript. Turn JavaScript on to see the projects.</p>
+    </noscript>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

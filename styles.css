@@ -1,0 +1,331 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #f5f2ea;
+  --paper: #fbf9f4;
+  --ink: #1c1b18;
+  --muted: #666258;
+  --faint: #d8d2c4;
+
+  /* Branch colours, used in rotation. */
+  --b1: #cf4024;
+  --b2: #2757c9;
+  --b3: #2a7648;
+  --b4: #976000;
+  --b5: #8b3d91;
+
+  /* Graph geometry: where the main line and the branch lane sit. */
+  --trunk-x: 24px;
+  --lane-x: 72px;
+  --gutter: 116px;
+  --tip-y: 83px;
+
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11120f;
+    --paper: #191a16;
+    --ink: #ece8dd;
+    --muted: #9c978b;
+    --faint: #30312b;
+    --b1: #ff7352;
+    --b2: #7ba4ff;
+    --b3: #5fd08c;
+    --b4: #f0b545;
+    --b5: #d684e6;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11120f;
+  --paper: #191a16;
+  --ink: #ece8dd;
+  --muted: #9c978b;
+  --faint: #30312b;
+  --b1: #ff7352;
+  --b2: #7ba4ff;
+  --b3: #5fd08c;
+  --b4: #f0b545;
+  --b5: #d684e6;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--b2); outline-offset: 3px; }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.wrap { max-width: 940px; margin: 0 auto; padding: 0 24px 96px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 28px 0 56px;
+  font: 400 13px/1 var(--mono);
+  color: var(--muted);
+}
+.sigil { color: var(--b1); margin-right: 6px; }
+.cursor {
+  display: inline-block; width: 8px; height: 15px; margin-left: 6px;
+  background: var(--ink); vertical-align: -3px;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.theme {
+  font: inherit; color: inherit; background: none; cursor: pointer;
+  border: 1px solid var(--faint); padding: 8px 10px;
+}
+.theme:hover { color: var(--ink); border-color: var(--ink); }
+
+.notice {
+  margin: -24px 0 48px;
+  padding: 14px 16px;
+  border: 1px dashed var(--muted);
+  font: 400 13px/1.6 var(--mono);
+  color: var(--muted);
+}
+.notice b { color: var(--ink); font-weight: 500; }
+
+/* ---------- Rows and the main line ---------- */
+.row { position: relative; padding-left: var(--gutter); }
+.row::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--trunk-x) - 1px); width: 2px; background: var(--ink);
+}
+.node {
+  position: absolute; left: var(--trunk-x); width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+/* Shared small pieces */
+.ref, .tag {
+  display: inline-block; font: 500 12px/22px var(--mono);
+  padding: 0 8px; white-space: nowrap;
+}
+.ref { background: var(--c, var(--ink)); color: var(--bg); }
+.ref.outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tag { color: var(--muted); box-shadow: inset 0 0 0 1px var(--faint); }
+.hash { font: 400 12px/22px var(--mono); color: var(--muted); }
+.loading { font: 400 14px/48px var(--mono); color: var(--muted); }
+
+/* ---------- HEAD: who this is ---------- */
+.head { padding-bottom: 88px; }
+.head::before { top: 24px; }
+.avatar {
+  position: absolute; left: var(--trunk-x); top: 0; z-index: 1;
+  width: 48px; height: 48px; border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--paper); border: 2px solid var(--ink); overflow: hidden;
+  display: grid; place-items: center;
+  font: 500 15px/1 var(--mono);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.head .refs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 13px; }
+.head h1 {
+  font: 400 clamp(56px, 11vw, 124px)/0.92 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 28px 0 24px -0.04em;
+  text-wrap: balance;
+}
+.tagline { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; max-width: 34em; color: var(--muted); }
+.facts {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px;
+  font: 400 13px/1.6 var(--mono); color: var(--muted);
+}
+.facts b { color: var(--ink); font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+.btn {
+  display: inline-block; font: 500 13px/1 var(--mono); text-decoration: none;
+  padding: 11px 14px; border: 1px solid var(--ink); color: var(--ink);
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn.solid { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--bg); }
+.btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+
+/* ---------- Section labels on the main line ---------- */
+.label { padding-top: 8px; padding-bottom: 8px; }
+.label span { font: 400 13px/1.6 var(--mono); color: var(--muted); }
+
+/* ---------- A project: one branch ---------- */
+.branch { padding-top: 72px; padding-bottom: 96px; }
+.rail { position: absolute; left: 0; top: 0; bottom: 0; width: var(--gutter); pointer-events: none; }
+.curve {
+  position: absolute; left: var(--trunk-x);
+  width: calc(var(--lane-x) - var(--trunk-x)); height: 40px;
+  overflow: visible;
+}
+.curve path { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.curve.merge { top: 16px; }
+.curve.fork { bottom: 16px; }
+.lane {
+  position: absolute; left: calc(var(--lane-x) - 1px); width: 2px;
+  top: 56px; bottom: 56px; background: var(--c);
+  transform-origin: bottom;
+}
+.dot {
+  position: absolute; left: var(--trunk-x); width: 8px; height: 8px;
+  border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%);
+}
+.dot.merge-dot { top: 16px; }
+.dot.fork-dot { top: calc(100% - 16px); }
+.tip {
+  position: absolute; left: var(--lane-x); top: var(--tip-y);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 0 4px var(--bg);
+  transform: translate(-50%, -50%);
+}
+
+/* A branch that is still being worked on has not merged back yet. */
+.branch[data-state="active"] .merge,
+.branch[data-state="active"] .merge-dot { display: none; }
+.branch[data-state="active"] .lane { top: var(--tip-y); }
+
+.refline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.when { font: 400 12px/22px var(--mono); color: var(--muted); }
+.pulse {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c); margin-right: 7px; vertical-align: 1px;
+}
+.branch h2 {
+  font: 400 clamp(40px, 6.4vw, 68px)/1 var(--serif);
+  letter-spacing: -0.015em;
+  margin: 18px 0 14px -0.03em;
+  overflow-wrap: anywhere;
+}
+.branch h2 a { text-decoration: none; background: linear-gradient(var(--c), var(--c)) 0 100% / 0 2px no-repeat; transition: background-size .25s; }
+.branch h2 a:hover { background-size: 100% 2px; }
+.desc { max-width: 38em; font-size: 18px; line-height: 1.55; }
+.shot {
+  display: block; margin-top: 24px; max-width: 100%; height: auto;
+  border: 1px solid var(--faint); background: var(--paper);
+}
+
+/* The repository, attached under the project as one card. */
+.attached { margin-top: 36px; max-width: 580px; }
+.mini { font: 400 12px/1.6 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.repo {
+  display: block; text-decoration: none; padding: 16px 18px 14px;
+  background: var(--paper); border: 1px solid var(--faint); border-left: 3px solid var(--c);
+  transition: border-color .15s;
+}
+.repo:hover { border-color: var(--c); }
+.repo-top { display: flex; align-items: center; gap: 10px; font: 400 14px/1.4 var(--mono); }
+.repo-top svg { flex: none; width: 16px; height: 16px; color: var(--c); }
+.repo-name { min-width: 0; overflow-wrap: anywhere; color: var(--muted); }
+.repo-name b { color: var(--ink); font-weight: 500; }
+.repo-go { margin-left: auto; white-space: nowrap; font-size: 12px; color: var(--muted); }
+.repo:hover .repo-go { color: var(--ink); }
+.repo-meta { display: block; margin-top: 10px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+
+.langs { display: block; margin-top: 14px; }
+.langbar { display: flex; gap: 2px; height: 8px; }
+.langbar i { display: block; min-width: 3px; background: var(--lc); }
+.langkey { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+.langkey i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lc); margin-right: 6px; }
+.langkey b { color: var(--ink); font-weight: 500; }
+
+.topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* Recent commits, pinned to the branch lane. */
+.commits { margin-top: 36px; max-width: 640px; }
+.commits li { position: relative; }
+.commits li::before {
+  content: ""; position: absolute; top: 50%;
+  left: calc(var(--lane-x) - var(--gutter));
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--c);
+  transform: translate(-50%, -50%);
+}
+.commits a, .commits .plain {
+  display: grid; grid-template-columns: 7ch 1fr auto; gap: 14px; align-items: baseline;
+  padding: 9px 0; border-bottom: 1px solid var(--faint);
+  text-decoration: none; font-size: 15px; line-height: 1.4;
+}
+.commits .sha { font: 400 12px/1.4 var(--mono); color: var(--c); }
+.commits .msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.commits time { font: 400 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+.commits a:hover .msg { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The dashed "what's next" branch. */
+.ghost { padding-bottom: 56px; }
+.ghost .lane {
+  background: none; width: 0; left: calc(var(--lane-x) - 1px);
+  border-left: 2px dashed var(--muted); top: var(--tip-y);
+}
+.ghost .curve path { stroke: var(--muted); stroke-dasharray: 5 5; }
+.ghost .tip { background: var(--bg); border: 2px dashed var(--muted); }
+.ghost .ref { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--muted); }
+.ghost p { font: italic 400 clamp(26px, 3.6vw, 36px)/1.2 var(--serif); color: var(--muted); margin-top: 14px; }
+
+/* ---------- Smaller repositories: plain commits on the main line ---------- */
+.minor { padding-top: 16px; padding-bottom: 16px; }
+.minor .node { top: 29px; width: 10px; height: 10px; }
+.minor a {
+  display: grid; grid-template-columns: 7ch minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline;
+  text-decoration: none; padding-bottom: 16px; border-bottom: 1px solid var(--faint);
+}
+.minor .name { font-weight: 600; }
+.minor .what { color: var(--muted); }
+.minor .side { font: 400 12px/1.6 var(--mono); color: var(--muted); white-space: nowrap; }
+.minor a:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+
+.gap { height: 64px; }
+
+/* ---------- Root commit: about ---------- */
+.root { padding-top: 0; }
+.root::before { bottom: auto; height: 12px; }
+.root .node { top: 12px; width: 14px; height: 14px; background: var(--ink); }
+.root h2 { font: 400 clamp(34px, 5vw, 52px)/1.05 var(--serif); margin: 16px 0 14px; }
+.root .about { max-width: 36em; font-size: 18px; }
+.end { margin-top: 56px; font: 400 13px/1 var(--mono); color: var(--muted); }
+
+/* ---------- Motion: branches draw themselves as they scroll in ---------- */
+.anim .branch .fork { clip-path: inset(100% -6px 0 -6px); transition: clip-path .35s ease-out; }
+.anim .branch .lane { transform: scaleY(0); transition: transform .6s cubic-bezier(.3, 0, .2, 1) .3s; }
+.anim .branch .merge { clip-path: inset(100% -6px 0 -6px); transition: clip-path .35s ease-out .85s; }
+.anim .branch .tip { transform: translate(-50%, -50%) scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .6, 1) .8s; }
+.anim .branch .body { opacity: 0; transform: translateY(14px); transition: opacity .6s ease .35s, transform .6s ease .35s; }
+.anim .branch.in .fork, .anim .branch.in .merge { clip-path: inset(0 -6px 0 -6px); }
+.anim .branch.in .lane { transform: none; }
+.anim .branch.in .tip { transform: translate(-50%, -50%); }
+.anim .branch.in .body { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  :root { --trunk-x: 14px; --lane-x: 38px; --gutter: 62px; }
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px 72px; }
+  .topbar { padding: 20px 0 40px; }
+  .avatar { width: 28px; height: 28px; font-size: 10px; }
+  .head::before { top: 14px; }
+  .head .refs { padding-top: 3px; }
+  .head { padding-bottom: 64px; }
+  .branch { padding-bottom: 88px; }
+  .desc, .root .about { font-size: 17px; }
+  .commits a, .commits .plain { grid-template-columns: 1fr auto; }
+  .commits .sha { display: none; }
+  .minor a { grid-template-columns: minmax(0, 1fr); }
+  .minor .sha-col { display: none; }
+}
