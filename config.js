@@ -11,19 +11,18 @@ window.PORTFOLIO = {
   githubUsername: "nshuai808",
 
   // 2. Who you are. Leave name or tagline as "" to use what your GitHub profile says.
-  name: "Your Name",
-  tagline: "I build things and keep the history. Each branch below is a project.",
+  name: "Nathanael Shuai",
+  tagline: "I'm currently studying CS and Business Administration at the University of Michigan and I build things and love to share what I've done. I have interests in many fields I want to build in so my projects will range! Feel free to check it out!",
 
   // 3. The closing section at the bottom of the page.
   about:
-    "A few sentences about you: what you study or work on, what you like building, and what you want to do next.",
+    "Thanks for visiting! I'm interested in pursing SWE, Product management, Start ups, or anything adjacent! Always open to feedback!",
 
   // Links shown under your name. Label on the left, address on the right.
   // Your GitHub profile is added automatically.
   links: {
-    // "Email": "mailto:you@example.com",
-    // "LinkedIn": "https://www.linkedin.com/in/your-handle",
-    // "Resume": "resume.pdf",
+    // "Email": "nshuai@umich.edu",
+    // "LinkedIn": "https://www.linkedin.com/in/nathanael-shuai",
   },
 
   // 4. Your projects, in the order they appear. Only these are shown.
@@ -42,11 +41,11 @@ window.PORTFOLIO = {
   projects: [
     {
       title: "URGE Project 2",
-      summary: "",
-      link: "",
+      summary: "Deal Review is a tool that helps a loan reviewer decide what to look at first. Drop in an applicant's Excel workbook and it runs data checks, compares the numbers to your own benchmarks, stress-tests scenarios and flags development, completed-project and sponsor risks. Each flag explains the evidence and suggests a question to ask. Files are read in the browser and never uploaded, and an optional AI second opinion only connects the findings. All sample data is made up.",
+      link: "https://urge-project-2-1.onrender.com/",
       repo: "Ross-Business-Tech/Urge-Project-2",
-      image: "",
-      tags: [],
+      image: "https://urge-project-2-1.onrender.com/project-preview.png",
+      tags: ["Render", "React", "Vite", "Node.js", "GitHub", "AI Implementation"],
     },
   ],
 
