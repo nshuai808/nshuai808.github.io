@@ -43,7 +43,7 @@ window.PORTFOLIO = {
       title: "Mech Bot for a Battle Royale",
       summary:
         "We built an AI to pilot a combat robot in a 16-player battle royale on a 3D model of Ohio State's campus. Ten times a second, the bot reads what its mech sees and hears and decides where to move, aim and fire, all within a 50 ms limit. Teams were ranked on 96 practice matches against a squad of built-in bots that hunt you, and the top 32 qualified for a free-for-all tournament between teams' bots. We finished 10th of 418 teams in the Builders Buildathon.\n\n" +
-        "We started with our own Python bot, then built on open-source bots published by other teams. We wrote our own tools to test it: a local simulator, a replay analyzer and a stress tester. The most important lesson was about measurement. Each score is noisy, so dozens of small tweaks were indistinguishable from luck. Real gains came from changing the bot's overall strategy and learning from what the strongest teams had shown works.",
+        "We started with our own Python bot, then built on open-source combined with our creative takes. We wrote our own tools to test it: a local simulator, a replay analyzer and a stress tester. The most important lesson was about measurement. Each score is noisy, so dozens of small tweaks were indistinguishable from luck. Real gains came from changing the bot's overall strategy and learning how to define if what we were doing was within a noise band, or actually fruitful.",
       link: "",
       repo: "nshuai808/mech-royale",
       image: "images/mech-royale-results.webp",
