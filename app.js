@@ -367,7 +367,9 @@
           (when ? '<span class="when">' + when + "</span>" : "") +
           '<span class="hash">' + esc(p.hash) + "</span></div>" +
         "<h2>" + title + "</h2>" +
-        (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") +
+        // A blank line in a summary starts a new paragraph.
+        String(p.desc || "").split(/\n\s*\n/).filter(function (s) { return s.trim(); }).map(function (s) {
+          return '<p class="desc">' + esc(s.trim()) + "</p>"; }).join("") +
         (img ? '<img class="shot" src="' + esc(img) + '" alt="Screenshot of ' + esc(p.title) + '" loading="lazy">' : "") +
         (p.topics.length ? '<ul class="topics">' + p.topics.slice(0, 8).map(function (t) {
           return '<li class="tag">' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +

@@ -210,6 +210,7 @@ ul, ol { list-style: none; }
 .branch h2 a { text-decoration: none; background: linear-gradient(var(--c), var(--c)) 0 100% / 0 2px no-repeat; transition: background-size .25s; }
 .branch h2 a:hover { background-size: 100% 2px; }
 .desc { max-width: 38em; font-size: 18px; line-height: 1.55; }
+.desc + .desc { margin-top: 0.8em; }
 .shot {
   display: block; margin-top: 24px; max-width: 100%; height: auto;
   border: 1px solid var(--faint); background: var(--paper);
