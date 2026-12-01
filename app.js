@@ -123,10 +123,11 @@
       image: o.image || "",
       topics: (o.tags && o.tags.length ? o.tags : r.topics) || [],
       role: o.role || "",
+      current: isCurrent(o),
       repo: { full: r.full, url: r.url, langs: extra.langs, lang: r.lang, stars: r.stars,
         license: r.license && r.license !== "NOASSERTION" ? r.license : "", pushed: r.pushed },
       pushed: r.pushed,
-      state: stateOf(r.pushed, r.archived),
+      state: isCurrent(o) ? "active" : stateOf(r.pushed, r.archived),
       hash: commits && commits[0] ? commits[0].sha.slice(0, 7) : fakeHash(r.id),
       commits: commits
     };
@@ -136,10 +137,13 @@
     var title = x.title || "Untitled";
     return {
       ref: slug(title), title: title, desc: x.summary || "", link: x.link || x.url || x.demo || "",
-      image: x.image || "", topics: x.tags || [], role: x.role || "", repo: null,
-      pushed: x.date || "", state: stateOf(x.date, false), hash: fakeHash("x" + i + title), commits: null
+      image: x.image || "", topics: x.tags || [], role: x.role || "", repo: null, current: isCurrent(x),
+      pushed: x.date || "", state: isCurrent(x) ? "active" : stateOf(x.date, false),
+      hash: fakeHash("x" + i + title), commits: null
     };
   }
+  // status: "current" in config.js puts a project under "currently working on".
+  function isCurrent(o) { return lc(o.status || "") === "current"; }
   function detail(r, entry) {
     var n = cfg.commitsPerProject || 0;
     var base = "/repos/" + r.full;
@@ -348,8 +352,23 @@
     return '<div class="commits"><p class="mini"># recent commits</p><ol>' + items + "</ol></div>";
   }
 
+  // The first sentence shows on its own; clicking it drops down the rest of the summary.
+  // A blank line in a summary starts a new paragraph.
+  function descHTML(desc) {
+    var paras = String(desc || "").split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!paras.length) return "";
+    var m = /^([\s\S]+?[.!?])\s+([\s\S]+)$/.exec(paras[0]);
+    var lead = m ? m[1] : paras[0];
+    var rest = (m ? [m[2]] : []).concat(paras.slice(1));
+    if (!rest.length) return '<p class="desc">' + esc(lead) + "</p>";
+    return '<details class="more"><summary class="desc">' + esc(lead) +
+      ' <span class="toggle" aria-hidden="true"></span></summary>' +
+      rest.map(function (s) { return '<p class="desc">' + esc(s) + "</p>"; }).join("") + "</details>";
+  }
+
   function branchHTML(p, i) {
-    var when = p.state === "active" ? '<span class="pulse"></span>open · updated ' + esc(ago(p.pushed))
+    var when = p.state === "active"
+        ? '<span class="pulse"></span>' + (p.pushed ? "open · updated " + esc(ago(p.pushed)) : "in progress")
       : p.state === "archived" ? "archived · " + esc(monthYear(p.pushed))
       : p.pushed ? "merged · " + esc(monthYear(p.pushed)) : "";
     // The title goes to the live project if there is one, otherwise to the repository.
@@ -367,9 +386,7 @@
           (when ? '<span class="when">' + when + "</span>" : "") +
           '<span class="hash">' + esc(p.hash) + "</span></div>" +
         "<h2>" + title + "</h2>" +
-        // A blank line in a summary starts a new paragraph.
-        String(p.desc || "").split(/\n\s*\n/).filter(function (s) { return s.trim(); }).map(function (s) {
-          return '<p class="desc">' + esc(s.trim()) + "</p>"; }).join("") +
+        descHTML(p.desc) +
         (img ? '<img class="shot" src="' + esc(img) + '" alt="Screenshot of ' + esc(p.title) + '" loading="lazy">' : "") +
         (p.topics.length ? '<ul class="topics">' + p.topics.slice(0, 8).map(function (t) {
           return '<li class="tag">' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
@@ -412,7 +429,17 @@
   function render(d) {
     var html = headHTML(d) + ghostHTML();
     if (d.projects.length) {
-      html += d.projects.map(branchHTML).join("");
+      var current = d.projects.filter(function (p) { return p.current; });
+      var done = d.projects.filter(function (p) { return !p.current; });
+      if (current.length) html += label("currently working on") + current.map(branchHTML).join("");
+      if (done.length) {
+        if (current.length) html += label("completed");
+        html += done.map(function (p, i) {
+          // Under "completed", a recently pushed project still reads as merged, not open.
+          if (current.length && p.state === "active") p.state = "merged";
+          return branchHTML(p, i + current.length);
+        }).join("");
+      }
     } else if (!d.sample) {
       html += label("no projects yet. Add one to the projects list in config.js.");
     }

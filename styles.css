@@ -211,6 +211,15 @@ ul, ol { list-style: none; }
 .branch h2 a:hover { background-size: 100% 2px; }
 .desc { max-width: 38em; font-size: 18px; line-height: 1.55; }
 .desc + .desc { margin-top: 0.8em; }
+/* Collapsible summary: the first sentence is the toggle, the rest drops down. */
+.more summary { display: block; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:focus-visible { outline: 2px solid var(--c, var(--ink)); outline-offset: 4px; }
+.more .toggle { white-space: nowrap; font: 400 12px/1 var(--mono); color: var(--c, var(--muted)); }
+.more .toggle::before { content: "more ▾"; }
+.more[open] .toggle::before { content: "less ▴"; }
+.more summary:hover .toggle { text-decoration: underline; }
+.more[open] summary + .desc { margin-top: 0.8em; }
 .shot {
   display: block; margin-top: 24px; max-width: 100%; height: auto;
   border: 1px solid var(--faint); background: var(--paper);

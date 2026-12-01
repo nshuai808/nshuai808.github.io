@@ -35,10 +35,44 @@ window.PORTFOLIO = {
   //             your own, or a pasted GitHub link. Leave out if there is none.
   //   image     optional screenshot, e.g. "images/urge.png"
   //   tags      optional short labels, e.g. ["React", "Hackathon"]
+  //   status    "current" puts it under "currently working on"; anything else
+  //             (or leaving it out) puts it under "completed"
   //
   // To add a project, copy one { ... } block and change it. Private repositories
   // cannot be attached, because the page reads GitHub without signing in.
   projects: [
+    // ---- Currently working on ----
+    {
+      title: "Satellite Fingerprinting",
+      status: "current",
+      summary:
+        "Research on radio-frequency fingerprinting of Iridium satellites: identifying which satellite sent a message from tiny hardware imperfections in its raw I/Q signal. The starting point is SatIQ (CCS 2023), evaluated on the Sticky Fingers dataset of 36,000+ messages from 2,000+ transmitters.\n\n" +
+        "So far I've reproduced SatIQ's published results, then evaluated it more strictly. When the test messages are recorded after the reference messages instead of mixed in with them, AUC drops from about 0.68 to 0.57, so much of the reported performance comes from comparing messages recorded close together in time. Next up is GPU training on Colab and a new model (1D ResNet with ArcFace loss and noise augmentation) that holds up across time and under noise.",
+      link: "",
+      image: "",
+      tags: ["Python", "TensorFlow", "PyTorch", "Signal Processing", "Machine Learning", "Research"],
+    },
+    {
+      title: "Michigan Well-Being Resource Finder",
+      status: "current",
+      summary:
+        "A short, anonymous quiz that helps a University of Michigan student or employee find the right existing campus well-being resource. U-M's resources are excellent but scattered across offices, so finding help takes insider knowledge. The Finder asks a few plain-language questions built around Michigan's eight dimensions of well-being and links straight to each unit's own page.\n\n" +
+        "It's designed to be safe by default: no AI and no generated text, a published scoring table so the same answers always give the same results, nothing stored, and a crisis link on every screen. We've built the pitch deck, research, design spec and build brief for the Well-being Collective, and the quiz app is next.",
+      link: "",
+      image: "",
+      tags: ["React", "Vite", "Tailwind", "Product", "UX Research", "Accessibility"],
+    },
+    {
+      title: "Gym Planner",
+      status: "current",
+      summary:
+        "A planner that fits workouts into a busy class schedule. It reads your Google Calendar, finds the gaps between events and checks each campus gym's hours and the walking time from where you'll be and to where you need to go next. It then proposes a week of workouts that hit your target, preferring quieter gym hours, and books the ones you accept back into your calendar with travel time included.",
+      link: "",
+      image: "",
+      tags: ["Node.js", "Google Calendar API", "Google Maps API", "SQLite", "Scheduling"],
+    },
+
+    // ---- Completed ----
     {
       title: "Mech Bot for a Battle Royale",
       summary:
