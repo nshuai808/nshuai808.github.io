@@ -22,7 +22,7 @@ window.PORTFOLIO = {
   // Your GitHub profile is added automatically.
   links: {
     // "Email": "nshuai@umich.edu",
-    // "LinkedIn": "https://www.linkedin.com/in/nathanael-shuai",
+    "LinkedIn": "https://www.linkedin.com/in/nathanael-shuai/",
   },
 
   // 4. Your projects, in the order they appear. Only these are shown.
