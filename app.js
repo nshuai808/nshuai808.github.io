@@ -120,6 +120,7 @@
       ref: slug(title), title: title,
       desc: o.summary || r.desc || "",
       link: o.link || o.demo || r.home || "",
+      linkLabel: o.linkLabel || "",
       image: o.image || "",
       topics: (o.tags && o.tags.length ? o.tags : r.topics) || [],
       role: o.role || "",
@@ -137,6 +138,7 @@
     var title = x.title || "Untitled";
     return {
       ref: slug(title), title: title, desc: x.summary || "", link: x.link || x.url || x.demo || "",
+      linkLabel: x.linkLabel || "",
       image: x.image || "", topics: x.tags || [], role: x.role || "", repo: null, current: isCurrent(x),
       pushed: x.date || "", state: isCurrent(x) ? "active" : stateOf(x.date, false),
       hash: fakeHash("x" + i + title), commits: null
@@ -372,11 +374,12 @@
       : p.state === "archived" ? "archived · " + esc(monthYear(p.pushed))
       : p.pushed ? "merged · " + esc(monthYear(p.pushed)) : "";
     // The title goes to the live project if there is one, otherwise to the repository.
-    var url = safeUrl(p.link) || (p.repo ? safeUrl(p.repo.url) : "");
+    // With its own linkLabel, only the labelled button goes there.
+    var url = (p.linkLabel ? "" : safeUrl(p.link)) || (p.repo ? safeUrl(p.repo.url) : "");
     var title = url ? '<a href="' + esc(url) + '"' + (/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : "") + ">" +
       esc(p.title) + "</a>" : esc(p.title);
     var img = safeUrl(p.image);
-    var visit = link("Visit project", p.link, "solid");
+    var visit = link(p.linkLabel || "Visit project", p.link, "solid");
 
     return '<article class="row branch" data-state="' + (p.state === "active" ? "active" : "merged") +
       '" style="--c:var(--b' + ((i % 5) + 1) + ')">' + RAIL +

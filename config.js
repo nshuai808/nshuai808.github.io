@@ -31,6 +31,8 @@ window.PORTFOLIO = {
   //   summary   what it is and what it does, in a sentence or two
   //   link      where people can see it: a live site, a demo video, slides.
   //             This becomes the main button. Leave "" if there is nothing to visit.
+  //   linkLabel optional text for that button, e.g. "Try the demo". With it set, the
+  //             title is not a link, so the labelled button is the only way in.
   //   repo      the repository to attach: "owner/name", just "name" for one of
   //             your own, or a pasted GitHub link. Leave out if there is none.
   //   image     optional screenshot, e.g. "images/urge.png"
@@ -58,8 +60,9 @@ window.PORTFOLIO = {
       status: "current",
       summary:
         "A short, anonymous quiz that helps a University of Michigan student or employee find the right existing campus well-being resource. U-M's resources are excellent but scattered across offices, so finding help takes insider knowledge. The Finder asks a few plain-language questions built around Michigan's eight dimensions of well-being and links straight to each unit's own page.\n\n" +
-        "It's designed to be safe by default: no AI and no generated text, a published scoring table so the same answers always give the same results, nothing stored, and a crisis link on every screen. We've built the pitch deck, research, design spec and build brief for the Well-being Collective, and the quiz app is next.",
-      link: "",
+        "It's designed to be safe by default: no AI and no generated text, a published scoring table so the same answers always give the same results, nothing stored, and a crisis link on every screen. A demo of the quiz is now up. It's an early prototype for professional review: it hasn't been validated, and it isn't a clinical assessment or a mental health service.",
+      link: "https://wolverine-wellbeing-guide.qyou777.chatgpt.site/",
+      linkLabel: "Try the demo (prototype)",
       image: "",
       tags: ["React", "Vite", "Tailwind", "Product", "UX Research", "Accessibility"],
     },
