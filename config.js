@@ -14,9 +14,9 @@ window.PORTFOLIO = {
   name: "Nathanael Shuai",
   tagline: "I'm currently studying CS and Business Administration at the University of Michigan and I build things and love to share what I've done. I have interests in many fields I want to build in so my projects will range! Feel free to check it out!",
 
-  // 3. The closing section at the bottom of the page.
+  // 3. A second paragraph at the top of the page, under the tagline.
   about:
-    "Thanks for visiting! I'm interested in pursing SWE, Product management, Start ups, or anything adjacent! Always open to feedback!",
+    "Thanks for visiting! I'm interested in building in the tech space from an array of topics such as finance, research, or general B2C apps! Always open to feedback!",
 
   // Links shown under your name. Label on the left, address on the right.
   // Your GitHub profile is added automatically.

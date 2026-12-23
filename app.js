@@ -293,6 +293,7 @@
           '<span class="hash">@' + esc(p.login) + "</span></div>" +
         "<h1>" + esc(name) + "</h1>" +
         (tagline ? '<p class="tagline">' + esc(tagline) + "</p>" : "") +
+        (cfg.about ? '<p class="tagline">' + esc(cfg.about) + "</p>" : "") +
         '<div class="facts">' + facts.map(function (f) { return "<span>" + f + "</span>"; }).join("") + "</div>" +
         '<div class="links">' + links + "</div>" +
       "</div></section>";
@@ -416,14 +417,11 @@
       '<span class="side">' + esc(side) + "</span></a></section>";
   }
 
-  function rootHTML(d) {
-    var links = link("GitHub", d.profile.url);
-    Object.keys(cfg.links || {}).forEach(function (k) { links += link(k, cfg.links[k]); });
+  function rootHTML() {
     return '<div class="row gap"></div><section class="row root"><span class="node"></span><div class="body">' +
       '<div class="refline"><span class="ref outline">root</span><span class="hash">initial commit</span></div>' +
-      "<h2>About</h2>" +
-      (cfg.about ? '<p class="about">' + esc(cfg.about) + "</p>" : "") +
-      '<div class="links">' + links + "</div>" +
+      // Browsers take "#top" to the top of the page without needing a matching id.
+      '<div class="links"><a class="btn" href="#top">Back to top ↑</a></div>' +
       '<p class="end">(END)</p></div></section>';
   }
 
@@ -449,7 +447,7 @@
     if (d.minor.length) {
       html += label("also on main") + d.minor.map(minorHTML).join("");
     }
-    html += rootHTML(d);
+    html += rootHTML();
     graph.innerHTML = html;
     if (d.missing && d.missing.length) {
       say("Could not find on GitHub: <b>" + d.missing.map(esc).join("</b>, <b>") +
