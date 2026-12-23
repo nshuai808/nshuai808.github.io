@@ -47,7 +47,8 @@ window.PORTFOLIO = {
       status: "current",
       summary:
         "Research on radio-frequency fingerprinting of Iridium satellites: identifying which satellite sent a message from tiny hardware imperfections in its raw I/Q signal. The starting point is SatIQ (CCS 2023), evaluated on the Sticky Fingers dataset of 36,000+ messages from 2,000+ transmitters.\n\n" +
-        "So far I've reproduced SatIQ's published results, then evaluated it more strictly. When the test messages are recorded after the reference messages instead of mixed in with them, AUC drops from about 0.68 to 0.57, so much of the reported performance comes from comparing messages recorded close together in time. Next up is GPU training on Colab and a new model (1D ResNet with ArcFace loss and noise augmentation) that holds up across time and under noise.",
+        "I reproduced SatIQ's published results, then tested it more strictly. When the test messages are recorded later than the reference messages instead of mixed in with them, AUC drops from about 0.68 to 0.57. My follow-up tests point to the switch to a different recording as the cause, not the satellites' signals drifting over time.\n\n" +
+        "Since then I've trained my own 1D ResNet models on Colab GPUs. Training on four times the data (about 82,000 messages) raised validation AUC from 0.53 to 0.59, ahead of SatIQ's 0.54. That lead only holds when the model has already seen the reference recordings, though: on completely new recordings, SatIQ is still slightly ahead. I'm now testing which training changes carry over to new recordings, with each experiment's plan and pass/fail rule written down before it runs.",
       link: "",
       image: "",
       tags: ["Python", "TensorFlow", "PyTorch", "Signal Processing", "Machine Learning", "Research"],
@@ -63,13 +64,14 @@ window.PORTFOLIO = {
       tags: ["React", "Vite", "Tailwind", "Product", "UX Research", "Accessibility"],
     },
     {
-      title: "Gym Planner",
+      title: "FitTiming",
       status: "current",
       summary:
-        "A planner that fits workouts into a busy class schedule. It reads your Google Calendar, finds the gaps between events and checks each campus gym's hours and the walking time from where you'll be and to where you need to go next. It then proposes a week of workouts that hit your target, preferring quieter gym hours, and books the ones you accept back into your calendar with travel time included.",
-      link: "",
+        "A web app that finds time for the gym between the events on your calendar. Connect Google or Apple Calendar and pick your gym, and it checks the gym's hours and the walk from where you'll be to where you need to go next. It then suggests a week of workouts that hits your goal, and adds the ones you choose to your calendar.\n\n" +
+        "It started as my own gym planner and is now live at fittiming.app. Recent additions include Apple Calendar support, check-ins and weekly streaks, workout logging and a full redesign. Next up are weekly plan emails and Google's verification, which is needed to open Google sign-in to everyone. You can try the sample week without signing in.",
+      link: "https://fittiming.app",
       image: "",
-      tags: ["Node.js", "Google Calendar API", "Google Maps API", "SQLite", "Scheduling"],
+      tags: ["Node.js", "SQLite", "Google Calendar API", "Apple Calendar (CalDAV)", "Google Maps API", "Render"],
     },
 
     // ---- Completed ----
